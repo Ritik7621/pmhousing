@@ -1,0 +1,19 @@
+{
+  "name": "pmhousing",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": ["database", "backend", "frontend"],
+  "scripts": {
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm run dev -w @pmhousing/backend\" \"npm run dev -w @pmhousing/frontend\"",
+    "dev:backend": "npm run dev -w @pmhousing/backend",
+    "dev:frontend": "npm run dev -w @pmhousing/frontend",
+    "fast": "node scripts/fast.mjs",
+    "seed": "npm run seed -w @pmhousing/database",
+    "build": "npm run build -w @pmhousing/frontend",
+    "start": "concurrently -n backend,frontend -c blue,green \"npm run start -w @pmhousing/backend\" \"npm run start -w @pmhousing/frontend\"",
+    "typecheck": "npm run typecheck -w @pmhousing/database -w @pmhousing/backend -w @pmhousing/frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
