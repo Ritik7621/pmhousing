@@ -7,6 +7,7 @@ import { Pill } from "@/components/ui/Badge";
 import { Notice } from "@/components/ui/States";
 import { getProperty } from "@/services/property";
 import { priceLabel } from "@/lib/format";
+import { sellDocLabel } from "@/lib/sellDocs";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
@@ -37,6 +38,7 @@ export default async function PropertyDetail({ params }: { params: { slug: strin
           <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><h2 className="font-bold text-navy-900">Details</h2>
             <dl className="mt-3 grid gap-x-6 gap-y-3 text-sm sm:grid-cols-2">{facts.map(([k, v]) => <div key={k} className="flex justify-between gap-3 border-b border-slate-100 pb-2"><dt className="text-slate-500">{k}</dt><dd className="text-right font-semibold capitalize text-slate-900">{v}</dd></div>)}</dl></section>
           {p.amenities?.length > 0 && <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><h2 className="font-bold text-navy-900">Amenities</h2><ul className="mt-3 flex flex-wrap gap-2">{p.amenities.map((a: string) => <li key={a} className="rounded-full bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-700">{a}</li>)}</ul></section>}
+          {p.documents?.length > 0 && <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-6"><h2 className="font-bold text-navy-900">Papers the seller says they have</h2><ul className="mt-3 flex flex-wrap gap-2">{p.documents.map((d: string) => <li key={d} className="rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-medium text-emerald-800">{sellDocLabel(d)}</li>)}</ul><p className="mt-3 text-xs text-slate-500">This is what the seller told us. PMHousing has not checked these papers. Ask to see the originals and have a lawyer check them before you pay.</p></section>}
           <p className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">PMHousing does not guarantee this listing. Verify RERA registration, ownership papers and price yourself before you pay anyone.</p>
         </div>
         <aside className="lg:sticky lg:top-24 lg:self-start"><div className="rounded-2xl border border-slate-200 bg-white p-5"><h2 className="mb-4 font-bold text-navy-900">Contact owner / agent</h2><EnquiryForm slug={p.slug} /></div></aside>

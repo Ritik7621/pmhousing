@@ -24,7 +24,7 @@ export default async function PropertyPage({ searchParams }: { searchParams: SP 
           <Link href={href({ purpose: undefined, page: undefined })} className={tab(!searchParams.purpose)}>All</Link>
           <Link href={href({ purpose: "buy", page: undefined })} className={tab(searchParams.purpose === "buy")}>Buy</Link>
           <Link href={href({ purpose: "rent", page: undefined })} className={tab(searchParams.purpose === "rent")}>Rent</Link>
-          <Link href="/property/post" className="ml-auto rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Post a property</Link>
+          <span className="ml-auto flex flex-wrap gap-2"><Link href="/property/sell" className="rounded-full border border-emerald-600 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 hover:bg-emerald-50">Sell your property</Link><Link href="/property/post" className="rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">Post a property</Link></span>
         </div>
         <form className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr_auto]" role="search">
           <div className="relative"><Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" /><input name="q" defaultValue={searchParams.q} placeholder="City or locality" aria-label="City or locality" className={`${sel} w-full pl-10`} /></div>

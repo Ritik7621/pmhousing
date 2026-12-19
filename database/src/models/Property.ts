@@ -14,6 +14,7 @@ export const Property = m("Property", new Schema({
   areaSqft: Number,
   description: String,
   amenities: [String],
+  documents: [String], // papers the seller says they have (keys, see frontend/src/lib/sellDocs.ts)
   ownerName: String,
   ownerType: { type: String, enum: ["owner", "agent", "builder"], default: "owner" },
   reraNumber: String,

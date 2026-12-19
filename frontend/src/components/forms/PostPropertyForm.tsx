@@ -1,15 +1,18 @@
 "use client";
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { SELL_DOCS } from "@/lib/sellDocs";
 
 const f = "h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm outline-none focus:border-blue-600 focus:ring-4 focus:ring-blue-100";
 const L = ({ id, children }: { id: string; children: React.ReactNode }) => <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-slate-800">{children}</label>;
 
-export default function PostPropertyForm({ defaultName }: { defaultName: string }) {
+export default function PostPropertyForm({ defaultName, defaultPurpose = "buy" }: { defaultName: string; defaultPurpose?: "buy" | "rent" }) {
   const [busy, setBusy] = useState(false), [err, setErr] = useState(""), [done, setDone] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); setBusy(true); setErr("");
-    const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const fd = new FormData(e.currentTarget);
+    const body: Record<string, FormDataEntryValue> = Object.fromEntries(fd.entries());
+    body.documents = fd.getAll("documents").join(",");
     try { const r = await fetch("/api/property", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (r.ok) setDone(true); else setErr(j.error ?? "Something went wrong."); }
     catch { setErr("Network error. Please try again."); }
     setBusy(false);
@@ -19,7 +22,7 @@ export default function PostPropertyForm({ defaultName }: { defaultName: string 
     <form onSubmit={submit} className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2"><L id="title">Listing title *</L><input id="title" name="title" required minLength={8} maxLength={120} placeholder="e.g. 2 BHK flat near metro" className={f} /></div>
-        <div><L id="purpose">For *</L><select id="purpose" name="purpose" className={f}><option value="buy">Sale</option><option value="rent">Rent</option></select></div>
+        <div><L id="purpose">For *</L><select id="purpose" name="purpose" defaultValue={defaultPurpose} className={f}><option value="buy">Sale</option><option value="rent">Rent</option></select></div>
         <div><L id="type">Property type *</L><select id="type" name="type" className={f}>{["apartment", "house", "villa", "plot", "commercial"].map((t) => <option key={t} value={t}>{t}</option>)}</select></div>
         <div><L id="city">City *</L><input id="city" name="city" required maxLength={60} className={f} /></div>
         <div><L id="locality">Locality</L><input id="locality" name="locality" maxLength={80} className={f} /></div>
@@ -31,6 +34,11 @@ export default function PostPropertyForm({ defaultName }: { defaultName: string 
         <div><L id="ownerType">You are *</L><select id="ownerType" name="ownerType" className={f}><option value="owner">Owner</option><option value="agent">Agent</option><option value="builder">Builder</option></select></div>
         <div className="sm:col-span-2"><L id="reraNumber">RERA number (if applicable)</L><input id="reraNumber" name="reraNumber" maxLength={60} className={f} /></div>
         <div className="sm:col-span-2"><L id="amenities">Amenities (separate with commas)</L><input id="amenities" name="amenities" maxLength={300} placeholder="Parking, Lift, Power backup" className={f} /></div>
+        <fieldset className="sm:col-span-2 rounded-xl border border-slate-200 p-4">
+          <legend className="px-1 text-sm font-semibold text-slate-800">Papers you have for this property</legend>
+          <p className="mb-3 text-xs text-slate-500">Optional. Buyers see which papers you say you have. Nothing is uploaded here, and buyers will still ask to see the originals.</p>
+          <div className="grid gap-2 sm:grid-cols-2">{SELL_DOCS.map((d) => <label key={d.key} className="flex items-center gap-2.5 text-sm text-slate-700"><input type="checkbox" name="documents" value={d.key} className="h-4 w-4 rounded border-slate-300 accent-blue-700" />{d.label}</label>)}</div>
+        </fieldset>
         <div className="sm:col-span-2"><L id="description">Description</L><textarea id="description" name="description" rows={5} maxLength={2000} className={`${f} h-auto py-2.5`} /></div>
       </div>
       <p className="rounded-xl bg-slate-50 p-3 text-xs text-slate-600">Do not put your phone number or other contact details in the description. Buyers contact you through the enquiry form. Your listing is checked before it is published.</p>

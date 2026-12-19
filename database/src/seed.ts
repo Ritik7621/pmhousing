@@ -8,6 +8,8 @@ import bcrypt from "bcryptjs";
 import mongoose from "mongoose";
 import { connectDB } from "./connection";
 import { State, SchemeCategory, Scheme, EligibilityRule, User, Article, Update, Property } from "./models";
+import type { G, R, S } from "./data/types";
+import { MAHARASHTRA_GUIDES, MAHARASHTRA_SCHEMES } from "./data/maharashtra";
 
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const VERIFIED_ON = new Date("2026-11-28");
@@ -16,8 +18,6 @@ const STATES = ["Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chhattisga
 const UTS = ["Andaman and Nicobar Islands","Chandigarh","Dadra and Nagar Haveli and Daman and Diu","Delhi","Jammu and Kashmir","Ladakh","Lakshadweep","Puducherry"];
 const CATEGORIES = [["Housing Schemes","housing"],["Farmers Schemes","farmers"],["Women & Family Schemes","women-family"],["Education & Scholarships","education"],["Healthcare","healthcare"],["Employment & Skills","employment"],["Financial Assistance","financial-assistance"],["Social Welfare","social-welfare"]];
 
-type R = [string, string, any, string, boolean?];
-type S = { name: string; cat: string; level: "central" | "state"; state?: string; short: string; purpose: string; benefits: string[]; eligibility: string; income: string; restrictions: string; docs: string[]; steps: string[]; status: "open" | "closed" | "ongoing" | "unknown"; dates: string; faqs: [string, string][]; url: string; rules: R[]; note: string };
 
 // NOTE: only facts confirmed on official sources are written here. Anything not confirmed is left out.
 const SCHEMES: S[] = [
@@ -143,23 +143,23 @@ async function main() {
   for (const o of old) { await EligibilityRule.deleteMany({ scheme: o._id }); await Scheme.deleteOne({ _id: o._id }); }
   if (old.length) console.log(`Removed ${old.length} old demo schemes.`);
 
-  for (const d of SCHEMES) {
+  const ALL_SCHEMES: S[] = [...SCHEMES, ...MAHARASHTRA_SCHEMES];
+  for (const d of ALL_SCHEMES) {
     const slug = slugify(d.name.replace(/\(.*?\)/g, ""));
     const doc = await Scheme.findOneAndUpdate({ slug }, { $set: {
       name: d.name, slug, shortDescription: d.short, category: cats[d.cat], level: d.level, states: d.state ? [states[d.state]] : [],
       purpose: d.purpose, benefits: d.benefits, eligibilityOverview: d.eligibility, incomeRequirements: d.income, restrictions: d.restrictions,
       requiredDocuments: d.docs, howToApply: d.steps, applicationStatus: d.status, applicationDates: d.dates,
       faqs: d.faqs.map(([question, answer]) => ({ question, answer })), officialSourceUrl: d.url,
-      dataStatus: "verified", lastVerifiedAt: VERIFIED_ON, published: true,
+      dataStatus: "verified", lastVerifiedAt: d.verifiedOn ? new Date(d.verifiedOn) : VERIFIED_ON, published: true,
     } }, { upsert: true, new: true });
     await EligibilityRule.deleteMany({ scheme: doc._id });
     for (const [field, operator, value, label, required] of d.rules)
       await EligibilityRule.create({ scheme: doc._id, field, operator, value, label, required: required !== false, sourceNote: d.note });
   }
-  console.log(`${SCHEMES.length} verified schemes ready.`);
+  console.log(`${ALL_SCHEMES.length} verified schemes ready (${MAHARASHTRA_SCHEMES.length} for Maharashtra).`);
 
   const D = new Date("2026-12-01");
-  type G = { slug: string; title: string; category: string; kind: "guide" | "article"; status: "verified" | "editorial"; excerpt: string; intro: string; who: string; docs: string[]; steps: string[]; body?: string; tips: string[]; url: string; faqs: [string, string][]; tags: string[] };
   const GUIDES: G[] = [
     { slug: "aadhaar-update-guide", title: "Aadhaar Update Guide", category: "citizen-services", kind: "guide", status: "verified", tags: ["aadhaar", "uidai"],
       excerpt: "How to update your name, address, date of birth, mobile number and documents in Aadhaar, online and at an Aadhaar centre.",
@@ -223,6 +223,7 @@ async function main() {
       faqs: [["Is the EMI calculator exact?", "It uses the standard reducing-balance formula. Your lender's offer can differ because of fees and rate changes."]] },
   ];
   await Article.deleteMany({ dataStatus: "demo" });
+  GUIDES.push(...MAHARASHTRA_GUIDES);
   for (const g of GUIDES) await Article.updateOne({ slug: g.slug }, { $set: {
     slug: g.slug, title: g.title, category: g.category, kind: g.kind, excerpt: g.excerpt, intro: g.intro, whoCanUse: g.who, requiredDocuments: g.docs, steps: g.steps,
     body: g.body ?? "", safetyTips: g.tips, officialUrl: g.url, tags: g.tags, faqs: g.faqs.map(([question, answer]) => ({ question, answer })),
