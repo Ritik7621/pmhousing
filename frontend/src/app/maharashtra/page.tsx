@@ -7,8 +7,8 @@ import { EmptyState } from "@/components/ui/States";
 import { listArticles, listSchemes } from "@/services/data";
 
 export const metadata: Metadata = {
-  title: "Maharashtra: government schemes and property rules",
-  description: "Maharashtra state schemes (MHADA, Ladki Bahin, Lek Ladki, Namo Shetkari and more), stamp duty, registration fee, MahaRERA and land-record guides.",
+  title: "Maharashtra Property Rules and Housing Schemes",
+  description: "Stamp duty, registration fee, MahaRERA and land records for buying, selling or renting in Maharashtra, plus Maharashtra housing and home loan schemes.",
 };
 
 const PORTALS = [
@@ -17,23 +17,23 @@ const PORTALS = [
   ["Mahabhulekh: view 7/12, 8A and Property Card", "https://bhulekh.mahabhumi.gov.in/"],
   ["Digital Satbara: digitally signed 7/12 and 8A", "https://digitalsatbara.mahabhumi.gov.in/"],
   ["MHADA housing lottery portal", "https://housing.mhada.gov.in/"],
-  ["Aaple Sarkar: certificates (income, caste, domicile)", "https://aaplesarkar.mahaonline.gov.in/"],
+  ["Aaple Sarkar: domicile and income certificates (needed for MHADA)", "https://aaplesarkar.mahaonline.gov.in/"],
 ] as const;
 
 export default async function MaharashtraPage() {
   const [schemes, guides] = await Promise.all([
-    listSchemes({ level: "state", state: "maharashtra", perPage: 30 }),
+    listSchemes({ perPage: 30 }),
     listArticles({ q: "Maharashtra", limit: 6 }),
   ]);
   return (
     <>
       <section className="bg-[#f3f7ff]">
         <div className="mx-auto max-w-7xl px-4 py-12">
-          <h1 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Maharashtra</h1>
-          <p className="mt-3 max-w-2xl text-lg text-slate-600">State schemes, and the property rules you need to know when you buy or sell in Maharashtra.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-navy-900 sm:text-4xl">Maharashtra Property Rules</h1>
+          <p className="mt-3 max-w-2xl text-lg text-slate-600">The rules you need to know when you buy, sell or rent a home in Maharashtra, and the housing and home loan schemes that apply.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/eligibility" className="btn-primary">Check my eligibility</Link>
-            <Link href="/property/sell" className="btn-ghost">Sell your property</Link>
+            <Link href="/housing/documents" className="btn-ghost">Eligibility and documents</Link>
           </div>
         </div>
       </section>
@@ -69,6 +69,8 @@ export default async function MaharashtraPage() {
             <Link href="/guides/buying-property-in-maharashtra" className="font-semibold text-blue-700 hover:underline">Read: buying property in Maharashtra</Link>
             <span aria-hidden="true" className="text-slate-300">|</span>
             <Link href="/guides/selling-property-in-maharashtra" className="font-semibold text-blue-700 hover:underline">Read: selling property in Maharashtra</Link>
+            <span aria-hidden="true" className="text-slate-300">|</span>
+            <Link href="/guides/renting-a-home-in-maharashtra" className="font-semibold text-blue-700 hover:underline">Read: renting a home in Maharashtra</Link>
           </div>
         </section>
 
@@ -83,20 +85,20 @@ export default async function MaharashtraPage() {
 
         <section aria-labelledby="schemes">
           <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="schemes" className="text-2xl font-extrabold text-navy-900">Maharashtra schemes</h2>
-            <Link href="/schemes?level=state&state=maharashtra" className="text-sm font-semibold text-blue-700 hover:underline">Open in the scheme finder</Link>
+            <h2 id="schemes" className="text-2xl font-extrabold text-navy-900">Housing and home loan schemes</h2>
+            <Link href="/schemes" className="text-sm font-semibold text-blue-700 hover:underline">Open in the scheme finder</Link>
           </div>
           {schemes.items.length ? (
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{schemes.items.map((s) => <SchemeCard key={s.slug} s={s} />)}</div>
           ) : (
-            <div className="mt-5"><EmptyState title="Maharashtra schemes are not published yet" text="They appear after the data is loaded. Check back soon." href="/schemes" cta="Browse all schemes" /></div>
+            <div className="mt-5"><EmptyState title="Schemes are not published yet" text="They appear after the data is loaded. Check back soon." href="/schemes" cta="Browse all schemes" /></div>
           )}
           <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-slate-500"><Scale size={14} className="mt-0.5 shrink-0" />PMHousing is not a government website. Amounts, limits and dates come from government pages and public reports checked in December 2026 and can change. Confirm on the official website before you apply.</p>
         </section>
 
         {guides.length > 0 && (
           <section aria-labelledby="guides">
-            <h2 id="guides" className="text-2xl font-extrabold text-navy-900">Maharashtra guides</h2>
+            <h2 id="guides" className="text-2xl font-extrabold text-navy-900">Guides</h2>
             <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{guides.map((a) => <ArticleCard key={a.slug} a={a} />)}</div>
           </section>
         )}

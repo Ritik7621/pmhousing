@@ -10,3 +10,4 @@ export * from "./ContactMessage";
 export * from "./Property";
 export * from "./PropertyEnquiry";
 export * from "./AdminLog";
+export * from "./LoanInfo";

@@ -4,6 +4,7 @@ import { connectDB, Scheme, Article, Property } from "@pmhousing/database";
 import {
   getArticle, getCategories, getScheme, getStates, listArticles, listSchemes, listUpdates, searchAll,
 } from "../services/content";
+import { listLoans } from "../services/loans";
 
 export const contentRouter = Router();
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
@@ -31,6 +32,7 @@ contentRouter.get("/articles/:slug", async (req, res) => {
   res.json(a);
 });
 
+contentRouter.get("/loans", async (_req, res) => { res.json(await listLoans()); });
 contentRouter.get("/updates", async (req, res) => { res.json(await listUpdates(num(req.query.limit) ?? 20)); });
 
 // Used by the header search box (limit) and the /search page (type)

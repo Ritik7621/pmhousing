@@ -16,7 +16,7 @@ export default async function AdminProperties({ searchParams }: { searchParams: 
   const chip = (on: boolean) => `rounded-full border px-4 py-1.5 text-sm font-semibold ${on ? "border-blue-700 bg-blue-700 text-white" : "border-slate-200 bg-white"}`;
   return (
     <div>
-      <h1 className="text-2xl font-extrabold text-navy-900">Properties</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3"><h1 className="text-2xl font-extrabold text-navy-900">Properties</h1><Link href="/admin/properties/new" className="rounded-xl bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Add property</Link></div>
       <div className="mt-4 flex flex-wrap gap-2"><Link href="/admin/properties" className={chip(!st)}>All</Link>{["pending", "approved", "rejected"].map((s) => <Link key={s} href={`/admin/properties?status=${s}`} className={`${chip(st === s)} capitalize`}>{s}</Link>)}</div>
       <div className="mt-4 overflow-x-auto rounded-2xl border border-slate-100 bg-white shadow-sm">
         <table className="w-full text-left text-sm"><thead className="bg-slate-50 text-slate-600"><tr><th className="p-3">Title</th><th className="p-3">City</th><th className="p-3">Price</th><th className="p-3">Status</th><th className="p-3">Source</th><th className="p-3">Papers declared</th><th className="p-3">Actions</th></tr></thead>

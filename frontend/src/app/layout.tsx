@@ -6,8 +6,8 @@ import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "PMHousing - Government Schemes, Housing & Public Services", template: "%s | PMHousing" },
-  description: "Independent guide to government schemes, eligibility, housing support, loans and citizen services in India.",
+  title: { default: "PMHousing - Maharashtra Housing Schemes, Home Loans & Property", template: "%s | PMHousing" },
+  description: "Independent guide to Maharashtra housing and home loan schemes, eligibility, and how to buy, sell or rent a home.",
   openGraph: { siteName: "PMHousing", type: "website", locale: "en_IN" },
 };
 

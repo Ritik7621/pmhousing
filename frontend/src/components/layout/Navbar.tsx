@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Menu, X, Search, ChevronRight, ChevronDown, Home, Landmark, Building2, Banknote, ClipboardCheck, FileText, BookOpen, Bell, Info, Mail, LogIn, LogOut, User, ShieldCheck, type LucideIcon } from "lucide-react";
+import { Menu, X, Search, ChevronRight, ChevronDown, Home, Landmark, Building2, Banknote, ClipboardCheck, BookOpen, MapPin, Info, Mail, LogIn, LogOut, User, ShieldCheck, type LucideIcon } from "lucide-react";
 
 type Item = { href: string; label: string; Icon: LucideIcon };
 const main: Item[] = [
@@ -11,11 +11,10 @@ const main: Item[] = [
   { href: "/property", label: "Property", Icon: Building2 },
   { href: "/loans", label: "Loans", Icon: Banknote },
   { href: "/eligibility", label: "Eligibility", Icon: ClipboardCheck },
-  { href: "/services", label: "Services", Icon: FileText },
 ];
 const more: Item[] = [
   { href: "/guides", label: "Guides & Articles", Icon: BookOpen },
-  { href: "/updates", label: "Latest Updates", Icon: Bell },
+  { href: "/maharashtra", label: "Maharashtra Property Rules", Icon: MapPin },
   { href: "/about", label: "About Us", Icon: Info },
   { href: "/contact", label: "Contact Us", Icon: Mail },
 ];

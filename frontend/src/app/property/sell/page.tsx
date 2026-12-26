@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ShieldAlert, Scale, IndianRupee } from "lucide-react";
 import DocChecklist from "@/components/DocChecklist";
-import { SELLER_DOCS } from "@/lib/certificates";
+import { SELLER_DOCS, SELL_CRITERIA } from "@/lib/documentGuides";
 
 export const metadata: Metadata = {
   title: "Sell Your Property: documents required and how it works",
@@ -28,7 +28,7 @@ export default function SellPage() {
           <p className="mt-3 max-w-2xl text-lg text-slate-600">Know which documents you need, then list your house, flat or plot for buyers to find.</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link href="/property/post?for=sale" className="btn-primary">Post your property for sale</Link>
-            <a href="#documents" className="btn-ghost">See documents required</a>
+            <a href="#eligibility" className="btn-ghost">Eligibility and documents</a>
           </div>
         </div>
       </section>
@@ -44,6 +44,12 @@ export default function SellPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section id="eligibility" className="scroll-mt-24">
+          <h2 className="text-2xl font-extrabold text-navy-900">Who can sell: eligibility criteria</h2>
+          <p className="mt-1 text-slate-600">Check these before you list the property.</p>
+          <div className="mt-4"><DocChecklist groups={SELL_CRITERIA} label="met" /></div>
         </section>
 
         <section id="documents" className="scroll-mt-24">

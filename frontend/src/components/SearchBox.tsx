@@ -27,7 +27,7 @@ export default function SearchBox({ initial = "", big = false }: { initial?: str
         <div className={`flex items-center gap-2 rounded-2xl border border-slate-200 bg-white pl-4 pr-2 shadow-sm transition focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-100 ${big ? "py-2 shadow-lg shadow-blue-900/5" : "py-1"}`}>
           <Search className="shrink-0 text-slate-400" size={20} />
           <input id={big ? "hero-search" : "site-search"} value={q} onChange={(e) => setQ(e.target.value)} type="search" autoComplete="off"
-            placeholder="Search schemes, benefits, documents or services..."
+            placeholder="Search housing schemes, loans or documents..."
             className={`w-full min-w-0 bg-transparent outline-none placeholder:text-slate-400 ${big ? "py-2.5 text-base" : "py-2 text-sm"}`} />
           <button aria-label="Search" className="shrink-0 rounded-xl bg-blue-700 px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 sm:px-5"><Search size={18} className="sm:hidden" /><span className="hidden sm:inline">Search</span></button>
         </div>

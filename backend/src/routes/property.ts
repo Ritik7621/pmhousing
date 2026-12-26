@@ -1,10 +1,11 @@
 // Property listings: public reads (/api/properties), post a listing + send enquiry (/api/property)
 import { Router } from "express";
 import { z } from "zod";
-import { connectDB, Property, PropertyEnquiry } from "@pmhousing/database";
+import { connectDB, Property, PropertyEnquiry, User } from "@pmhousing/database";
 import { getSession } from "../middleware/auth";
 import { clientIp, rateLimit } from "../middleware/rateLimit";
 import { slugify } from "../utils/format";
+import { parseDocs, parseList, propertyInput } from "../validators/property";
 import { featuredProperties, getProperty, listProperties } from "../services/property";
 
 export const propertiesRouter = Router(); // GET  /api/properties...
@@ -25,35 +26,18 @@ propertiesRouter.get("/:slug", async (req, res) => {
   res.json(p);
 });
 
-// Paper keys a seller can tick on the post form (labels live in frontend/src/lib/sellDocs.ts)
-const SELL_DOC_KEYS = ["sale-deed", "encumbrance-certificate", "property-tax-receipt", "utility-bills", "society-noc", "occupancy-certificate", "building-plan", "mutation-records", "loan-noc", "owner-id"];
-const parseDocs = (v?: string) => [...new Set((v ?? "").split(",").map((x) => x.trim()).filter((x) => SELL_DOC_KEYS.includes(x)))];
-
-const num = (min: number, max: number) => z.coerce.number().min(min).max(max);
-const postSchema = z.object({
-  title: z.string().trim().min(8, "Title should be at least 8 characters").max(120),
-  purpose: z.enum(["buy", "rent"]),
-  type: z.enum(["apartment", "house", "villa", "plot", "commercial"]),
-  city: z.string().trim().min(2).max(60), locality: z.string().trim().max(80).optional(), state: z.string().trim().max(60).optional(),
-  price: num(1, 1e11), bhk: num(0, 20).default(0),
-  areaSqft: z.preprocess((v) => (v === "" || v == null ? undefined : v), num(1, 1e7).optional()),
-  description: z.string().trim().max(2000).optional(),
-  amenities: z.string().trim().max(300).optional(),
-  documents: z.string().max(400).optional(),
-  ownerName: z.string().trim().min(2).max(80), ownerType: z.enum(["owner", "agent", "builder"]),
-  reraNumber: z.string().trim().max(60).optional(),
-});
-
 propertyRouter.post("/", async (req, res) => {
   const s = await getSession(req);
   if (!s) return res.status(401).json({ error: "Please log in to post a property." });
   if (!rateLimit(`post:${s.id}`, 10, 60 * 60_000)) return res.status(429).json({ error: "Too many posts. Please try again later." });
-  const p = postSchema.safeParse(req.body);
+  await connectDB();
+  if (await User.exists({ _id: s.id, disabled: true })) return res.status(403).json({ error: "This account has been disabled. Please contact support." });
+  const p = propertyInput.safeParse(req.body);
   if (!p.success) return res.status(400).json({ error: `${p.error.issues[0].path.join(".")}: ${p.error.issues[0].message}` });
   try {
     await connectDB();
     const d = p.data;
-    await Property.create({ ...d, amenities: (d.amenities ?? "").split(",").map((x) => x.trim()).filter(Boolean), documents: parseDocs(d.documents), slug: `${slugify(d.title)}-${Math.random().toString(36).slice(2, 7)}`, owner: s.id, status: "pending", dataStatus: "user" });
+    await Property.create({ ...d, amenities: parseList(d.amenities), documents: parseDocs(d.documents), slug: `${slugify(d.title)}-${Math.random().toString(36).slice(2, 7)}`, owner: s.id, status: "pending", dataStatus: "user" });
     res.json({ ok: true });
   } catch { res.status(500).json({ error: "Could not save your property right now." }); }
 });

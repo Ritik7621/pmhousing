@@ -8,5 +8,5 @@ export const PropertyEnquiry = m("PropertyEnquiry", new Schema({
   phone: String,
   message: { type: String, required: true },
   consent: { type: Boolean, required: true },
-  status: { type: String, enum: ["new", "read"], default: "new", index: true },
+  status: { type: String, enum: ["new", "read", "closed"], default: "new", index: true },
 }, T));

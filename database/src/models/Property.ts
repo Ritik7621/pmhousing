@@ -20,5 +20,5 @@ export const Property = m("Property", new Schema({
   reraNumber: String,
   owner: { type: Types.ObjectId, ref: "User", index: true },
   status: { type: String, enum: ["pending", "approved", "rejected"], default: "pending", index: true },
-  dataStatus: { type: String, enum: ["demo", "user"], default: "user" },
+  dataStatus: { type: String, enum: ["demo", "user", "admin"], default: "user" },
 }, T));

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 type Slugs = { slug: string; updatedAt?: string }[];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fixed = ["", "/schemes", "/eligibility", "/guides", "/updates", "/services", "/property", "/property/sell", "/maharashtra", "/services/birth-certificate", "/services/income-certificate", "/services/residence-certificate", "/services/caste-certificate", "/loans", "/housing/home-loan-emi-calculator", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer", "/correction-policy"]
+  const fixed = ["", "/schemes", "/eligibility", "/guides", "/property", "/property/sell", "/maharashtra", "/housing/documents", "/loans", "/loans/documents", "/housing/home-loan-emi-calculator", "/about", "/contact", "/privacy-policy", "/terms", "/disclaimer", "/correction-policy"]
     .map((p) => ({ url: `${SITE_URL}${p}` }));
   try {
     const r = await fetch(`${BACKEND_URL}/api/sitemap`, { cache: "no-store" });

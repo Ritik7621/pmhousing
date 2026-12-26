@@ -1,6 +1,7 @@
 # PMHousing.com
 
-Independent information portal for Indian government schemes, eligibility, housing and loan tools.
+Independent information portal for Maharashtra housing and home loan schemes, and for buying, selling or renting a home
+(eligibility criteria and required documents included).
 Split into three folders:
 
 ```
@@ -37,9 +38,28 @@ Open http://localhost:3000. Log in with your admin email on `/login` (use the ey
 
 Run one side only: `npm run dev:backend` or `npm run dev:frontend`.
 
-## Maharashtra data
-`npm run seed` also loads Maharashtra schemes (MHADA lottery, Ladki Bahin, Lek Ladki, Annapurna, Namo Shetkari, MJPJAY, Yuva Karya Prashikshan, Ramai Awas, Modi Awas) and two property guides.
-They live in `database/src/data/maharashtra.ts`. The website shows them on `/maharashtra`. Re-check amounts and dates on the official sites now and then.
+## What is in the data
+`npm run seed` loads Maharashtra housing and home-loan schemes (MHADA lottery, Ramai Awas, Modi Awas Gharkul, stamp duty concession for women),
+the central PMAY-G, PMAY-U 2.0 and PMAY-U 2.0 home loan interest subsidy, and guides on buying, selling and renting in Maharashtra and on
+home loan eligibility. It also removes schemes, guides and updates from earlier versions of the site (anything you added yourself in the admin panel is kept).
+The data files are in `database/src/data/`. Re-check amounts and dates on the official sites now and then.
+
+## Admin panel
+Sign in at `/admin/login` with the email you set as `ADMIN_EMAIL` (the password you used in `database/.env` when you ran the seed).
+The page is not linked anywhere on the website, and everybody else sees a "not found" page for `/admin`.
+
+| Section | What you can do |
+|---|---|
+| Users | Search users, change a role, disable or enable an account, delete an account |
+| Properties | Add, edit and delete listings, approve or reject listings that visitors posted |
+| Schemes | Add, edit, publish, unpublish and delete housing and loan schemes |
+| Loan information | Add, edit, publish and delete the loans shown on the public Loans page |
+| Eligibility criteria | Edit the rules the Eligibility Checker uses for each scheme |
+| User enquiries | Property enquiries: reply by email, mark as contacted, close, delete |
+| Messages | Messages from the Contact page |
+
+Security: only the one admin account can sign in on `/admin/login`; after 5 wrong attempts the visitor has to wait; the admin session ends after 8 hours;
+a disabled account cannot sign in or post; the admin account cannot be changed or deleted from the Users page.
 
 ## 4. Fast mode (recommended for normal use)
 `npm run dev` is slow because it compiles every page the first time you open it.

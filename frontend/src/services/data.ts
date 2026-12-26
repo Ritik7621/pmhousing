@@ -10,6 +10,5 @@ export const listSchemes = (p: SchemeQuery) => apiGet<Paged>("/api/schemes", p);
 export const getScheme = (slug: string) => apiGetOrNull<any>(`/api/schemes/${encodeURIComponent(slug)}`);
 export const listArticles = (opts: { category?: string; kind?: string; limit?: number; q?: string } = {}) => apiGet<any[]>("/api/articles", opts);
 export const getArticle = (slug: string) => apiGetOrNull<any>(`/api/articles/${encodeURIComponent(slug)}`);
-export const listUpdates = (limit = 20) => apiGet<any[]>("/api/updates", { limit });
 export const searchAll = async (q: string, type?: string, limit = 30) =>
   (await apiGet<{ results: SearchHit[] }>("/api/search", { q, type, limit })).results;

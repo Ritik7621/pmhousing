@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import RulesEditor, { type Rule } from "./RulesEditor";
 
-type Rule = { field: string; operator: string; value: string; required: boolean; label: string; sourceNote?: string };
 export type SchemeFormData = {
   name: string; slug: string; shortDescription: string; category: string; level: string; states: string[];
   purpose: string; benefits: string; eligibilityOverview: string; incomeRequirements: string; restrictions: string;
@@ -15,8 +15,6 @@ export const emptyScheme: SchemeFormData = {
   incomeRequirements: "", restrictions: "", requiredDocuments: "", howToApply: "", applicationStatus: "unknown", applicationDates: "",
   officialSourceUrl: "", dataStatus: "demo", lastVerifiedAt: "", published: false, faqs: [], rules: [],
 };
-const FIELDS = ["age", "annualIncome", "familySize", "category", "occupation", "gender", "firstTimeBuyer", "ownsHouse", "propertyValue", "housingRequirement"];
-const OPS = ["eq", "neq", "lt", "lte", "gt", "gte", "between", "in", "notIn"];
 const inp = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm";
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 
@@ -25,7 +23,6 @@ export default function SchemeForm({ initial, id, categories, states }: { initia
   const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   const router = useRouter();
   const set = (k: keyof SchemeFormData, v: any) => setF((p) => ({ ...p, [k]: v }));
-  const setRule = (i: number, k: keyof Rule, v: any) => set("rules", f.rules.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
 
   async function save(e: React.FormEvent) {
     e.preventDefault(); setBusy(true); setErr("");
@@ -62,18 +59,8 @@ export default function SchemeForm({ initial, id, categories, states }: { initia
 
       <fieldset className="rounded-2xl border border-slate-200 p-4">
         <legend className="px-2 text-sm font-bold text-navy-900">Eligibility rules (used by the Eligibility Checker)</legend>
-        <p className="mb-3 text-xs text-slate-500">Value examples: 18 · 600000 · 18,35 (for between) · farmer,student (for in) · true/false. Enter only rules confirmed on the official source.</p>
-        {f.rules.map((r, i) => (
-          <div key={i} className="mb-3 grid gap-2 rounded-xl bg-slate-50 p-3 sm:grid-cols-6">
-            <select aria-label="Field" className={inp} value={r.field} onChange={(e) => setRule(i, "field", e.target.value)}>{FIELDS.map((x) => <option key={x}>{x}</option>)}</select>
-            <select aria-label="Operator" className={inp} value={r.operator} onChange={(e) => setRule(i, "operator", e.target.value)}>{OPS.map((x) => <option key={x}>{x}</option>)}</select>
-            <input aria-label="Value" required placeholder="value" className={inp} value={r.value} onChange={(e) => setRule(i, "value", e.target.value)} />
-            <input aria-label="Label shown to user" required placeholder="Label shown to user" className={inp + " sm:col-span-2"} value={r.label} onChange={(e) => setRule(i, "label", e.target.value)} />
-            <div className="flex items-center justify-between gap-2"><label className="flex items-center gap-1 text-xs"><input type="checkbox" checked={r.required} onChange={(e) => setRule(i, "required", e.target.checked)} />required</label><button type="button" onClick={() => set("rules", f.rules.filter((_, j) => j !== i))} className="text-xs text-red-700">Remove</button></div>
-            <input aria-label="Source note" placeholder="Where was this verified? (source note)" className={inp + " sm:col-span-6"} value={r.sourceNote ?? ""} onChange={(e) => setRule(i, "sourceNote", e.target.value)} />
-          </div>
-        ))}
-        <button type="button" onClick={() => set("rules", [...f.rules, { field: "age", operator: "gte", value: "", required: true, label: "" }])} className="rounded-lg border px-3 py-1.5 text-sm font-medium">Add rule</button>
+        <p className="mb-3 text-xs text-slate-500">Value examples: 18 · 600000 · 18,35 (for between) · buy,build (for in) · true/false. Enter only rules confirmed on the official source.</p>
+        <RulesEditor rules={f.rules} onChange={(r) => set("rules", r)} />
       </fieldset>
 
       <fieldset className="rounded-2xl border border-slate-200 p-4">

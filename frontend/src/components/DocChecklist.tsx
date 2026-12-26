@@ -1,21 +1,21 @@
 "use client";
 import { useState } from "react";
-import type { DocGroup } from "@/lib/certificates";
+import type { DocGroup } from "@/lib/documentGuides";
 
 // Tick the papers you already have. Nothing is saved or sent anywhere.
-export default function DocChecklist({ groups }: { groups: DocGroup[] }) {
+export default function DocChecklist({ groups, label = "ready" }: { groups: DocGroup[]; label?: string }) {
   const [done, setDone] = useState<Record<string, boolean>>({});
   const total = groups.reduce((a, g) => a + g.items.length, 0);
   const count = Object.values(done).filter(Boolean).length;
   return (
     <div>
       <div className="flex items-center gap-3 text-sm">
-        <div role="progressbar" aria-label="Documents ready" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count} className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
+        <div role="progressbar" aria-label={`Items ${label}`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={count} className="h-2 flex-1 overflow-hidden rounded-full bg-slate-200">
           <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${total ? (count / total) * 100 : 0}%` }} />
         </div>
-        <span className="shrink-0 font-semibold text-slate-700">{count} of {total} ready</span>
+        <span className="shrink-0 font-semibold text-slate-700">{count} of {total} {label}</span>
       </div>
-      <p className="mt-1 text-xs text-slate-500">Tick the papers you already have. This stays on your screen only; nothing is saved.</p>
+      <p className="mt-1 text-xs text-slate-500">Tick what applies to you. This stays on your screen only; nothing is saved.</p>
       <div className="mt-5 space-y-5">
         {groups.map((g, gi) => (
           <fieldset key={g.title} className="rounded-2xl border border-slate-200 bg-white p-5">

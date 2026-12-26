@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, XCircle, HelpCircle, ExternalLink, User, Wallet, Home } from "lucide-react";
 import { DataBadge } from "@/components/ui/Badge";
-import { INCOME_CATEGORIES, OCCUPATIONS } from "@/lib/constants";
+import { INCOME_CATEGORIES } from "@/lib/constants";
 
 type Res = { slug: string; name: string; category: string; status: string; satisfied: string[]; unsatisfied: string[]; unknown: string[]; noRules: boolean; benefits: string[]; requiredDocuments: string[]; officialSourceUrl: string; dataStatus: string };
 
@@ -28,7 +28,7 @@ function Group({ Icon, title, sub, children }: { Icon: any; title: string; sub: 
   );
 }
 
-export default function EligibilityForm({ states }: { states: { slug: string; name: string }[] }) {
+export default function EligibilityForm() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const [results, setResults] = useState<Res[] | null>(null);
@@ -71,9 +71,8 @@ export default function EligibilityForm({ states }: { states: { slug: string; na
       <form onSubmit={submit} className="space-y-5">
         <Group Icon={User} title="About you" sub="Basic details">
           <div><L id="age">Age *</L><input id="age" name="age" type="number" inputMode="numeric" min={0} max={120} required className={field} /></div>
-          <div><L id="state">State / UT *</L><select id="state" name="state" required className={field} defaultValue=""><option value="" disabled>Select state</option>{states.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}</select></div>
+          <div><L id="state-shown">State</L><input id="state-shown" value="Maharashtra" readOnly aria-readonly="true" className={`${field} bg-slate-50 text-slate-700`} /><input type="hidden" name="state" value="maharashtra" /></div>
           <div><L id="city" hint="(optional)">City</L><input id="city" name="city" maxLength={80} className={field} /></div>
-          <div><L id="occupation">Occupation</L><select id="occupation" name="occupation" className={field}><option value="">Select</option>{OCCUPATIONS.map((o) => <option key={o} value={o} className="capitalize">{o}</option>)}</select></div>
           <div><L id="category">Category</L><select id="category" name="category" className={field}><option value="">Prefer not to say</option>{INCOME_CATEGORIES.map((c) => <option key={c} value={c}>{c.toUpperCase()}</option>)}</select></div>
           <div><L id="gender" hint="(used only if a scheme needs it)">Gender</L><select id="gender" name="gender" className={field}><option value="prefer-not">Prefer not to say</option><option value="female">Female</option><option value="male">Male</option><option value="other">Other</option></select></div>
         </Group>

@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import { BookOpenCheck, ClipboardCheck, ExternalLink, CalendarCheck, Tag, Flag, ShieldCheck, ArrowRight, XCircle, type LucideIcon } from "lucide-react";
 import { DISCLAIMER_TEXT } from "@/lib/constants";
 
-export const metadata: Metadata = { title: "About Us", description: "PMHousing is an independent platform that explains government schemes, housing support, loans and citizen services in simple language." };
+export const metadata: Metadata = { title: "About Us", description: "PMHousing is an independent platform that explains Maharashtra housing and home loan schemes, and how to buy, sell or rent a home, in simple language." };
 
 const does: { Icon: LucideIcon; t: string; d: string }[] = [
-  { Icon: BookOpenCheck, t: "Explain in plain language", d: "Schemes, documents and services are written so that anyone can follow them, without legal or government jargon." },
-  { Icon: ClipboardCheck, t: "Help you check eligibility", d: "Answer a few questions and see which schemes may match you. The result is information, not an approval." },
+  { Icon: BookOpenCheck, t: "Explain in plain language", d: "Housing schemes, home loans and property papers are written so that anyone can follow them, without legal or government jargon." },
+  { Icon: ClipboardCheck, t: "Help you check eligibility", d: "Answer a few questions and see which housing and home loan schemes may match you. The result is information, not an approval." },
   { Icon: ExternalLink, t: "Point you to official sources", d: "Every scheme and guide links to the official government website, where you complete the real application." },
 ];
 const trust: { Icon: LucideIcon; t: string; d: string }[] = [
@@ -23,8 +23,8 @@ export default function AboutPage() {
     <>
       <section className="bg-[#f3f7ff]">
         <div className="mx-auto max-w-4xl px-4 py-14">
-          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-5xl">An independent guide to government schemes and public services</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">PMHousing helps ordinary citizens find government schemes, understand housing and loans, and complete important documents, all in one place and in simple language.</p>
+          <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-5xl">An independent guide to Maharashtra housing schemes, home loans and property</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">PMHousing helps families in Maharashtra find housing and home loan schemes, check eligibility, and understand the rules and documents for buying, selling or renting a home, all in one place and in simple language.</p>
           <p className="mt-5 max-w-2xl rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">{DISCLAIMER_TEXT}</p>
         </div>
       </section>
@@ -64,7 +64,7 @@ export default function AboutPage() {
           </div>
           <div className="rounded-3xl bg-navy-900 p-8 text-white">
             <h2 className="text-2xl font-extrabold">Start exploring</h2>
-            <p className="mt-2 text-blue-100">Browse schemes, check your eligibility or read a step-by-step guide.</p>
+            <p className="mt-2 text-blue-100">Browse housing and loan schemes, check your eligibility or read a step-by-step guide.</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link href="/schemes" className="btn-green">Explore schemes <ArrowRight size={16} /></Link>
               <Link href="/contact" className="inline-flex items-center justify-center rounded-xl border border-white/30 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10">Contact us</Link>
