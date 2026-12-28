@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Maharashtra Property Rules and Housing Schemes",
   description: "Stamp duty, registration fee, MahaRERA and land records for buying, selling or renting in Maharashtra, plus Maharashtra housing and home loan schemes.",
 };
-
+export const dynamic = "force-dynamic";
 const PORTALS = [
   ["IGR Maharashtra: registration, stamp duty, Ready Reckoner rates", "https://igrmaharashtra.gov.in/"],
   ["MahaRERA: check a builder or project", "https://maharera.maharashtra.gov.in/"],
