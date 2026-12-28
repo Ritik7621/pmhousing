@@ -20,6 +20,7 @@ export const Scheme = m("Scheme", new Schema({
   faqs: [{ question: String, answer: String }],
   relatedSchemes: [{ type: Types.ObjectId, ref: "Scheme" }],
   officialSourceUrl: { type: String, required: true },
+  imageUrl: String, // optional picture for the scheme: a link, or a file in frontend/public/schemes (default: /schemes/<slug>.jpg)
   dataStatus: { type: String, enum: ["demo", "verified"], default: "demo", index: true },
   lastVerifiedAt: Date,
   published: { type: Boolean, default: false, index: true },

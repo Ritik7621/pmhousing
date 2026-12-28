@@ -15,7 +15,7 @@ const situations: { Icon: LucideIcon; text: string; href: string }[] = [
   { Icon: Landmark, text: "I want to plan a home loan", href: "/housing/home-loan-emi-calculator" },
 ];
 const cats: { Icon: LucideIcon; bg: string; fg: string; title: string; desc: string; href: string }[] = [
-  { Icon: Home, bg: "bg-blue-50", fg: "text-blue-700", title: "Housing Schemes", desc: "Maharashtra and central schemes for a new home", href: "/schemes?category=housing" },
+  { Icon: Home, bg: "bg-blue-50", fg: "text-blue-700", title: "Housing Schemes", desc: "MHADA, CIDCO, PMAY and other Maharashtra housing schemes", href: "/schemes?category=housing" },
   { Icon: Landmark, bg: "bg-emerald-50", fg: "text-emerald-700", title: "Home Loan Schemes", desc: "Interest subsidies that make a home loan cheaper", href: "/schemes?category=home-loans" },
   { Icon: Building2, bg: "bg-amber-50", fg: "text-amber-700", title: "Buy, Sell or Rent a Home", desc: "Browse homes and list your own property", href: "/property" },
   { Icon: Tag, bg: "bg-emerald-50", fg: "text-emerald-700", title: "Home Loan Eligibility & Documents", desc: "What lenders check and the papers to keep ready", href: "/loans/documents" },

@@ -3,11 +3,13 @@ import { ArrowRight } from "lucide-react";
 import { DataBadge, Pill } from "./ui/Badge";
 import { catStyle } from "@/lib/categories";
 import { fmtDate } from "@/lib/format";
+import SchemeImage from "./SchemeImage";
 
 export default function SchemeCard({ s }: { s: any }) {
   const c = catStyle(s.category?.slug);
   return (
     <article className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-300 hover:shadow-lg">
+      <SchemeImage slug={s.slug} src={s.imageUrl} className="-mx-5 -mt-5 mb-4 aspect-[16/9] w-[calc(100%+2.5rem)] max-w-none rounded-t-2xl" />
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-2.5">
           <span className={`grid h-10 w-10 place-items-center rounded-xl ${c.bg} ${c.fg}`}><c.Icon size={20} /></span>

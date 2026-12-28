@@ -14,7 +14,7 @@ export default async function EditScheme({ params }: { params: { id: string } })
     name: s.name, slug: s.slug, shortDescription: s.shortDescription, category: s.category, level: s.level, states: s.states ?? [],
     purpose: s.purpose ?? "", benefits: (s.benefits ?? []).join("\n"), eligibilityOverview: s.eligibilityOverview ?? "", incomeRequirements: s.incomeRequirements ?? "",
     restrictions: s.restrictions ?? "", requiredDocuments: (s.requiredDocuments ?? []).join("\n"), howToApply: (s.howToApply ?? []).join("\n"),
-    applicationStatus: s.applicationStatus ?? "unknown", applicationDates: s.applicationDates ?? "", officialSourceUrl: s.officialSourceUrl, dataStatus: s.dataStatus,
+    applicationStatus: s.applicationStatus ?? "unknown", applicationDates: s.applicationDates ?? "", officialSourceUrl: s.officialSourceUrl, imageUrl: s.imageUrl ?? "", dataStatus: s.dataStatus,
     lastVerifiedAt: s.lastVerifiedAt ? String(s.lastVerifiedAt).slice(0, 10) : "", published: !!s.published, faqs: s.faqs ?? [],
     rules: rules.map((r) => ({ field: r.field, operator: r.operator, value: Array.isArray(r.value) ? r.value.join(",") : String(r.value), required: r.required, label: r.label, sourceNote: r.sourceNote })),
   };

@@ -61,6 +61,13 @@ The page is not linked anywhere on the website, and everybody else sees a "not f
 Security: only the one admin account can sign in on `/admin/login`; after 5 wrong attempts the visitor has to wait; the admin session ends after 8 hours;
 a disabled account cannot sign in or post; the admin account cannot be changed or deleted from the Users page.
 
+## Pictures
+- **Hero background:** `frontend/public/hero-building.jpg`. Replace it with a real photograph of a building (same name, landscape, about 1920 x 1080, under 500 KB).
+- **Scheme pictures:** `frontend/public/schemes/<scheme-slug>.jpg`, for example `mhada-housing-lottery.jpg`. The pictures that come with the project are drawings.
+  Replace any of them with a real photo of the same name. A scheme without its own file shows `schemes/default.jpg`.
+  In the admin panel you can also paste a picture link in the scheme's "Picture" field.
+- Use only photos you have the right to use (your own, or free-licence photos from sites such as Unsplash or Pexels).
+
 ## 4. Fast mode (recommended for normal use)
 `npm run dev` is slow because it compiles every page the first time you open it.
 For a much faster site run:

@@ -181,6 +181,54 @@ export const LOAN_CRITERIA: DocGroup[] = [
   ] },
 ];
 
+
+export const LOTTERY_CRITERIA: DocGroup[] = [
+  { title: "1. Who can apply", hint: "For MHADA and CIDCO lotteries in Maharashtra. Each lottery brochure has the final rules.", items: [
+    { t: "You are 18 years or older on the day you apply" },
+    { t: "You have a valid Maharashtra domicile certificate", n: "Recent lotteries asked for 15 years of residence in Maharashtra. CIDCO excludes ex-servicemen from this" },
+    { t: "Your annual family income fits the group of the flat you apply for" },
+    { t: "Only one application per family", n: "Asked by CIDCO schemes" },
+  ] },
+  { title: "2. House ownership rules", items: [
+    { t: "MHADA: you do not own a residential property in the area of the MHADA board that runs the lottery" },
+    { t: "CIDCO, EWS flats: you, your spouse and unmarried children do not own a pucca house anywhere in India" },
+    { t: "CIDCO, LIG flats: you, your spouse and unmarried children do not own a house in Navi Mumbai" },
+  ] },
+  { title: "3. Income groups (annual family income)", hint: "Limits are set per lottery and can change. Confirm in the brochure.", items: [
+    { t: "MHADA, main urban regions: EWS up to Rs 6 lakh, LIG up to Rs 9 lakh, MIG up to Rs 12 lakh, HIG above Rs 12 lakh", n: "From MHADA's official FAQ" },
+    { t: "MHADA, other areas: EWS up to Rs 4.5 lakh, LIG up to Rs 7.5 lakh, MIG up to Rs 12 lakh" },
+    { t: "CIDCO: EWS up to Rs 6 lakh, LIG above Rs 6 lakh", n: "The booklet of each scheme gives the upper limit for LIG" },
+    { t: "Applying for a higher group is allowed in one direction only", n: "MHADA: EWS can apply for any higher group. CIDCO: EWS can apply for LIG, but LIG cannot apply for EWS" },
+  ] },
+  { title: "4. Before you apply", items: [
+    { t: "I will apply only on the official portal", n: "housing.mhada.gov.in for MHADA, booking.cidcohomes.com for CIDCO" },
+    { t: "I have the earnest money deposit (EMD) ready", n: "CIDCO schemes reported Rs 75,000 for EWS and Rs 1.5 lakh or Rs 2 lakh plus GST for LIG. It is refunded if you do not win" },
+    { t: "I will declare income and house ownership truthfully", n: "They are checked after you win, and a wrong declaration can cancel the allotment" },
+  ] },
+];
+
+export const LOTTERY_DOCS: DocGroup[] = [
+  { title: "1. Identity", items: [
+    { t: "Aadhaar card and a mobile number linked to Aadhaar" },
+    { t: "PAN card" },
+    { t: "Email ID and a recent passport-size photograph" },
+  ] },
+  { title: "2. Proof of eligibility", items: [
+    { t: "Maharashtra domicile certificate", n: "Apply on the Aaple Sarkar portal or at the tehsil office" },
+    { t: "Income proof for the financial year named in the brochure", n: "Income certificate, ITR or salary slips" },
+    { t: "Caste or other reservation certificate", n: "Only if you apply under a reserved category" },
+    { t: "PMAY registration proof and the LIG form", n: "Asked by CIDCO schemes, as the booklet says" },
+  ] },
+  { title: "3. Money and bank", items: [
+    { t: "Bank account details or a cancelled cheque for refunds" },
+    { t: "Proof of the application fee and the EMD you paid" },
+  ] },
+  { title: "4. After you win", items: [
+    { t: "Original documents for verification", n: "The brochure tells you the date and place" },
+    { t: "Affidavits or declarations, if the brochure asks for them" },
+  ] },
+];
+
 // ------------------------------------------------------------ papers for selling
 export const SELLER_DOCS: DocGroup[] = [
   { title: "1. Ownership papers", hint: "Buyers and their lawyers check these first.", items: [

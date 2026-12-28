@@ -27,6 +27,7 @@ export const schemeInput = z.object({
   applicationStatus: z.enum(["open", "closed", "ongoing", "unknown"]).default("unknown"),
   applicationDates: z.string().max(300).optional(),
   officialSourceUrl: z.string().url(),
+  imageUrl: z.string().trim().max(500).refine((v) => v === "" || /^https?:\/\//.test(v) || v.startsWith("/"), "Use a full link (https://...) or a path that starts with /").optional(),
   dataStatus: z.enum(["demo", "verified"]),
   lastVerifiedAt: z.string().optional().nullable(),
   published: z.boolean().default(false),

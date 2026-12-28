@@ -7,13 +7,13 @@ export type SchemeFormData = {
   name: string; slug: string; shortDescription: string; category: string; level: string; states: string[];
   purpose: string; benefits: string; eligibilityOverview: string; incomeRequirements: string; restrictions: string;
   requiredDocuments: string; howToApply: string; applicationStatus: string; applicationDates: string;
-  officialSourceUrl: string; dataStatus: string; lastVerifiedAt: string; published: boolean;
+  officialSourceUrl: string; imageUrl: string; dataStatus: string; lastVerifiedAt: string; published: boolean;
   faqs: { question: string; answer: string }[]; rules: Rule[];
 };
 export const emptyScheme: SchemeFormData = {
   name: "", slug: "", shortDescription: "", category: "", level: "central", states: [], purpose: "", benefits: "", eligibilityOverview: "",
   incomeRequirements: "", restrictions: "", requiredDocuments: "", howToApply: "", applicationStatus: "unknown", applicationDates: "",
-  officialSourceUrl: "", dataStatus: "demo", lastVerifiedAt: "", published: false, faqs: [], rules: [],
+  officialSourceUrl: "", imageUrl: "", dataStatus: "demo", lastVerifiedAt: "", published: false, faqs: [], rules: [],
 };
 const inp = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm";
 const lines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
@@ -76,6 +76,7 @@ export default function SchemeForm({ initial, id, categories, states }: { initia
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-3"><L t="Official source URL *"><input required type="url" className={inp} value={f.officialSourceUrl} onChange={(e) => set("officialSourceUrl", e.target.value)} /></L></div>
+        <div className="sm:col-span-3"><L t="Picture (optional): a link, or leave empty to use /schemes/<slug>.jpg"><input className={inp} placeholder="https://... or /schemes/my-scheme.jpg" value={f.imageUrl} onChange={(e) => set("imageUrl", e.target.value)} /></L></div>
         <L t="Data status"><select className={inp} value={f.dataStatus} onChange={(e) => set("dataStatus", e.target.value)}><option value="demo">Demo (not verified)</option><option value="verified">Verified from official source</option></select></L>
         <L t="Last verified on"><input type="date" className={inp} value={f.lastVerifiedAt} onChange={(e) => set("lastVerifiedAt", e.target.value)} /></L>
         <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium"><input type="checkbox" checked={f.published} onChange={(e) => set("published", e.target.checked)} />Published (visible on website)</label>

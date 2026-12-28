@@ -6,6 +6,7 @@ import { DataBadge, Pill } from "@/components/ui/Badge";
 import { JsonLd, Notice } from "@/components/ui/States";
 import { getScheme } from "@/services/data";
 import { catStyle } from "@/lib/categories";
+import SchemeImage from "@/components/SchemeImage";
 import { fmtDate } from "@/lib/format";
 import { SITE_URL } from "@/lib/constants";
 
@@ -47,6 +48,7 @@ export default async function SchemePage({ params }: { params: { slug: string } 
           <div className="mt-3 flex flex-wrap items-center gap-2"><Pill>{s.category?.name}</Pill><Pill tone={s.level === "central" ? "slate" : "green"}>{s.level === "central" ? "Central" : "State"}</Pill><DataBadge status={s.dataStatus} verifiedAt={s.lastVerifiedAt} /></div>
         </div>
       </header>
+      <SchemeImage slug={s.slug} src={s.imageUrl} className="mt-5 aspect-[16/6] w-full rounded-2xl" />
       {s.dataStatus !== "verified" && <div className="mt-5"><Notice>This page contains demo content and has not been verified. Do not rely on it. Check the official source.</Notice></div>}
       <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:hidden">
         <a href={s.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Official source <ExternalLink size={16} /></a>
